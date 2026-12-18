@@ -1,0 +1,76 @@
+import streamlit as st
+import main.inject_css as style
+import importlib
+importlib.reload(style)
+
+style.CSS()
+
+st.markdown(
+    f"""
+    <div class="container2">
+        <h2><b>What does my Mathematics Homework Service offer?</b></h2>
+        <h3>A Product By: Tyler Jordannio Krisanto</h3>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+left, right = st.columns(2)
+with left:
+    st.markdown(
+        f"""
+        <div class="container">
+            <h3><b>My responses provide:</b></h3>
+            <p style="font-size: 20px;">1. Worked Solutions and Explanations</p>
+            <p style="font-size: 20px;">2. Common Pitfalls to Avoid</p>
+            <p style="font-size: 20px;">3. Feedback with Given Attempts</p>
+            <p style="font-size: 20px;">4. Similar Practice Questions</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+    if st.button('Log in/Register first!',key="AButton1"):
+        st.switch_page(st.session_state.pages['login'])
+with right:
+    st.markdown(
+        f"""
+        <div class="container3">
+            <h3>Don't waste time. Subscribe to my service for <b>only RM50/month!</b></h3>
+            <h3><b>You get:</b></h3>
+            <p style="font-size: 20px;">20 credits</p>
+            <p style="font-size: 20px;">Responses within 24 hours</p>
+            <p style="font-size: 20px;">Real, authentic human help with contextual understanding</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+    st.info("50% OFF FOR ALPHA 1.0 AND BETA 1.0 USERS")
+st.markdown(
+    f"""
+    <div class="container2">
+        <h2><b>WHO AM I?</b></h2>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+st.markdown(
+    f"""
+    <div style="
+        margin:10px;
+        padding:20px;
+        border-radius:10px;
+        font-size:20px;
+        <p style="color:black;">
+        My name is Tyler Jordannio Krisanto, and I am a 16-year old Indonesian student currently studying A-Levels in Malaysia. 
+        To me, the beauty of mathematics is not matched by any other discipline,
+        and I have a burning passion to share my knowledge with the world. 
+        I believe mathematics is not a subject to be merely learned and memorised, but 
+        rather one that should be truly understood and appreciated.
+        This fueled my desire to help others not just solve mathematical problems, but understand them to the deepest extent.
+        This project is an intersection with my newfound interest in coding, 
+        my undying love for mathematics, and my want to help others understand the 
+        majectic world the subject brings.</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+

@@ -1,0 +1,11 @@
+[server]
+runOnSave = true
+fileWatcherType = "watchdog"
+folderWatchList = ["/Users/tylerjordannio/TUTORING_SERVICE/database","/Users/tylerjordannio/TUTORING_SERVICE/main"]
+
+[theme]
+backgroundColor = "#0A1429"
+secondaryBackgroundColor = "#397abb"
+primaryColor = "#6BCAE2"
+textColor = "FFFFFF"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
