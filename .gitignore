@@ -3,3 +3,7 @@ __pycache__/
 bin/
 lib/
 .DS_Store
+UsersDatabase.db
+UsersDatabase.db-wal
+UsersDatabase.db-shm
+UsersDatabase.db-journal
