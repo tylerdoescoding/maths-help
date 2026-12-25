@@ -13,7 +13,9 @@ style.CSS()
 st.title("QUESTION ARCHIVE")
 details = st.session_state.user_details
 st.dataframe(Qs.StudentDataframe(details["user_id"]))
-input_title = st.text_input("Input a question title you want to look up:")
+titles = Qs.StudentDataframe(details["user_id"])['Question Title']
+
+input_title = st.selectbox("Select a question title you want to look up:", titles)
 if Qs.FindQFromTitle(input_title) is None:
     st.info("This is not the title of any question you've submitted or finished.")
 else:

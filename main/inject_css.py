@@ -300,3 +300,45 @@ def CSS():
         </style>
         """,
         unsafe_allow_html=True)
+    st.markdown(   
+        """
+        <style>
+        .container5{
+            background: linear-gradient(120deg, #94103B 100%) !important;
+            border: 3px solid #74204C !important;
+            border-radius: 8px !important;
+            margin-top: 10px !important;
+            margin-bottom: 15px !important;
+            padding: 4px !important;
+            box-shadow: 4px 4px 4px rgba(0,0,75,0.5) !important;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .container5:hover{
+            border-color: #9900FF !important;
+            transform: translateY(-2px) !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True)
+    st.markdown(   
+        """
+        <style>
+        .container6{
+            background: linear-gradient(120deg, #43C197 100%) !important;
+            border: 3px solid #1647DB !important;
+            border-radius: 8px !important;
+            margin-top: 10px !important;
+            margin-bottom: 15px !important;
+            padding: 4px !important;
+            box-shadow: 4px 4px 4px rgba(0,0,75,0.5) !important;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .container6:hover{
+            border-color: #9900FF !important;
+            transform: translateY(-2px) !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True)

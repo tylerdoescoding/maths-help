@@ -44,6 +44,30 @@ def DropColumn(table, column):
     conn.commit()
     conn.close()
 
-DropColumn("Questions", "assigned_admin")
-AddColumn("Questions", "assigned_admin", "TEXT")
+def PopulateTopics():
+    conn = get_connection()
+    cursor = conn.cursor()
+    layer_1 = ["Y9 Mathematics", "GCSE Statistics", "0580 Mathematics", "0606 Additional Mathematics", "9709 Pure", "9709 Applied", "9231 Further Pure", "9231 Further Applied"]
+    layer_2 = {"Y9 Mathematics": ["Number", "Algebra", "Geometry", "Probability and Statistics", "Other"],
+           "GCSE Statistics": ["Data Representation", "Correlation", "Binomial Distribution", "Probability", "Other"],
+           "0580 Mathematics": ["Number", "Algebra", "Geometry", "Trigonometry", "Probability and Statistics", "Other"],
+           "0606 Additional Mathematics": ["Algebra", "Geometry", "Trigonometry", "Calculus", "Permutations and Combinations", "Other"],
+           "9709 Pure": ["P1 Algebra", "P3 Algebra", "Geometry", "Trigonometry", "P1 Calculus", "P3 Calculus", "Complex Numbers", "Other"],
+           "9709 Applied": ["Mechs: SUVAT", "Mechs: Systems and Equilibrium", "Mechs: Calculus", "Stats: Data Representation", "Stats: Probability", "Stats: Discrete Random Variables and Probability Distributions", "Stats: Permutations and Combinations", "Other"],
+           "9231 Further Pure": ["FP1 Algebra", "FP2 Algebra", "FP1 Matrices", "FP2 Matrices", "Polar Coordinates and Coordinate Geometry", "Calculus", "Complex Numbers", "Other"],
+           "9231 Further Applied": ["FMechs: Projectiles", "FMechs: Equilibrium", "FMechs: Hooke's Law", "FMechs: Circular Motion", "FMechs: Momentum", "FMechs: Calculus", "FStats: Continuous Random Variables", "FStats: t-tests", "FStats: chi-squared tests", "FStats: Non-parametric tests", "FStats: Probability generating functions", "Other"]
+    }
+    for syllabus in layer_1:
+        for topic in layer_2[syllabus]:
+            cursor.execute("""
+            INSERT INTO Topic ("paper", "name")
+            VALUES (?, ?)
+            """
+            ,(syllabus, topic)
+            )
+    conn.commit()
+    conn.close()
+
+AddColumn("Questions", "topic_note", "TEXT")
+
 

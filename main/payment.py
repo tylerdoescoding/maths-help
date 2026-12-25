@@ -30,7 +30,7 @@ if choice == "Yes":
             else:
                 st.success("Successfully received!")
                 time.sleep(3) 
-                text = f"You received payment evidence from user ID {details['user_id']}."
+                text = f"You received payment evidence from user ID {details['user_id']} ({details['Username']})."
                 notifs.SubscriptionAdminNotif(text)
                 sub.SubscriptionData(details['user_id'], months, question)
                 st.session_state.confirm_purchase = False

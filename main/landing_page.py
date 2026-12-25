@@ -8,8 +8,9 @@ style.CSS()
 st.markdown(
     f"""
     <div class="container2">
-        <h2><b>What does my Mathematics Homework Service offer?</b></h2>
+        <h1><b>What does my Mathematics Homework Service offer?</b></h1>
         <h3>A Product By: Tyler Jordannio Krisanto</h3>
+        <h3>Version Alpha 1.0</h3>
     </div>
     """,
     unsafe_allow_html=True
@@ -36,9 +37,9 @@ with right:
         <div class="container3">
             <h3>Don't waste time. Subscribe to my service for <b>only RM50/month!</b></h3>
             <h3><b>You get:</b></h3>
-            <p style="font-size: 20px;">20 credits</p>
-            <p style="font-size: 20px;">Responses within 24 hours</p>
-            <p style="font-size: 20px;">Real, authentic human help with contextual understanding</p>
+            <p style="font-size: 20px;">-20 credits</p>
+            <p style="font-size: 20px;">-Responses within 24 hours</p>
+            <p style="font-size: 20px;">-Real, authentic human help with contextual understanding</p>
         </div>
         """,
         unsafe_allow_html=True
@@ -73,4 +74,74 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+st.markdown(
+    f"""
+    <div class="container2">
+        <h2><b>My Purpose</b></h2>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+st.markdown(
+    f"""
+    <div style="
+        margin:10px;
+        padding:20px;
+        border-radius:10px;
+        font-size:20px;
+        <p style="color:black;"> 
+        In case you're wondering, in this era of AI dominance where you can ask ChatGPT (or another model) for absolutely free
+        and I am offering my help for a cost, then why do I bother embarking in this mission? This is because there are key things 
+        about a human tutor's response that are unreplicable by AI. </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+l2, r2 = st.columns(2)
+with l2:
+    st.markdown(
+    f"""
+    <div class="container5">
+        <h3><b>(most) AI websites:</b></h3>
+        <p style="font-size: 20px;">❌ Only <i>see</i> a response</p>
+        <p style="font-size: 20px;">❌ Only answer the question on hand</p>
+        <p style="font-size: 20px;">❌ Give highly generic hints/solutions</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+    )
+with r2:
+    st.markdown(
+    f"""
+    <div class="container6">
+        <h3><b>Human tutors:</b></h3>
+        <p style="font-size: 20px;">✅ Understand the context of the response</p>
+        <p style="font-size: 20px;">✅ Acknowledge a student's true situation</p>
+        <p style="font-size: 20px;">✅ Have human memory and can tailor help to the student</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+    )
+st.markdown(
+    f"""
+    <div class="container2">
+        <h2><b>Technical Notes</b></h2>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+st.markdown(
+    f"""
+    <div style="
+        margin:10px;
+        padding:20px;
+        border-radius:10px;
+        font-size:20px;
+        <p style="color:black;"> 1. Because this website does not track cookies (for the time being), 
+        you will need to sign back in if you refresh the page.</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 

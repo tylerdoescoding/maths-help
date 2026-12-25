@@ -6,17 +6,17 @@ from io import BytesIO
 from datetime import date, timedelta
 from database.connection import get_connection
 
-def InsertQuestion(userid, deadline, question, attempt, title):
+def InsertQuestion(topicid, userid, deadline, question, attempt, title, sidenote):
     conn = get_connection()
     cursor = conn.cursor()
     question_bytes = question.read()
     attempt_bytes = attempt.read()
     cursor.execute(
     """
-    INSERT INTO Questions('user_id','Question_Photo','Attempt_Photo','Deadline','title')
-    VALUES (?,?,?,?,?)
+    INSERT INTO Questions('topic_id','user_id','Question_Photo','Attempt_Photo','Deadline','title', 'topic_note')
+    VALUES (?,?,?,?,?,?,?)
     """
-    ,(userid, question_bytes, attempt_bytes, deadline, title)
+    ,(topicid, userid, question_bytes, attempt_bytes, deadline, title, sidenote)
     )   
     conn.commit()
     conn.close()
@@ -68,23 +68,55 @@ def UpdateDataframe():
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""
-    SELECT question_id, title, user_id, Deadline, Addressed FROM Questions 
-    WHERE Addressed IN ('Pending', 'In Progress', 'Addressed')
-    ORDER BY Deadline ASC
+    SELECT Questions.question_id, Questions.title, Users.Username, Questions.Deadline, Questions.Addressed, Topic.paper, Topic.name, Questions.topic_note FROM Questions, Topic, Users
+    WHERE Questions.Addressed IN ('Pending', 'In Progress', 'Addressed')
+    AND Questions.topic_id = Topic.topic_id
+    AND Questions.user_id = Users.user_id
+    ORDER BY Questions.Deadline ASC
     """)
     data = cursor.fetchall()
     conn.close()
     dataframe = {
         "Question ID": [],
         "Question Title": [],
-        "User ID": [],
+        "Username": [],
         "Deadline": [],
-        "Status": []
+        "Status": [],
+        "Paper": [],
+        "Topic Name": [],
+        "Topic Notes": []
         }
     df = pd.DataFrame(dataframe)
     for i in data:
         row = dict(i)
-        df.loc[len(df)] = [row['question_id'],row['title'],row['user_id'],row['Deadline'], row['Addressed']]
+        df.loc[len(df)] = [row['question_id'],row['title'],row['Username'],row['Deadline'], row['Addressed'], row['paper'], row['name'], row['topic_note']]
+    return df
+
+def UpdateArchivedDataframe():
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("""
+    SELECT Questions.question_id, Questions.title, Users.Username, Questions.Deadline, Questions.Addressed, Topic.paper, Topic.name, Questions.topic_note FROM Questions, Topic, Users
+    WHERE Questions.Addressed = 'Resolved'
+    AND Questions.topic_id = Topic.topic_id
+    AND Questions.user_id = Users.user_id
+    ORDER BY Questions.Deadline ASC
+    """)
+    data = cursor.fetchall()
+    conn.close()
+    dataframe = {
+        "Question ID": [],
+        "Question Title": [],
+        "Username": [],
+        "Deadline": [],
+        "Paper": [],
+        "Topic Name": [],
+        "Topic Notes": []
+        }
+    df = pd.DataFrame(dataframe)
+    for i in data:
+        row = dict(i)
+        df.loc[len(df)] = [row['question_id'],row['title'],row['Username'],row['Deadline'], row['paper'], row['name'], row['topic_note']]
     return df
 
 def StudentDataframe(user_id):
@@ -92,20 +124,24 @@ def StudentDataframe(user_id):
     cursor = conn.cursor()
     cursor.execute(
     """
-    SELECT title, Deadline, Addressed FROM Questions
-    WHERE user_id = ?
+    SELECT Questions.title, Questions.Deadline, Questions.Addressed, Topic.paper, Topic.name, Questions.topic_note FROM Questions, Topic
+    WHERE Questions.user_id = ?
+    AND Questions.topic_id = Topic.topic_id
     """, (user_id, ))
     data = cursor.fetchall()
     conn.close()
     dataframe = {
         "Question Title": [],
         "Deadline": [],
-        "Status": []
+        "Status": [],
+        "Paper": [],
+        "Topic Name": [],
+        "Topic Notes": []
         }
     df = pd.DataFrame(dataframe)
     for i in data:
         row = dict(i)
-        df.loc[len(df)] = [row['title'], row['Deadline'], row['Addressed']]
+        df.loc[len(df)] = [row['title'], row['Deadline'], row['Addressed'], row['paper'], row['name'], row['topic_note']]
     return df
 
 def Response(questionid, solution, notes, practice):
@@ -150,18 +186,19 @@ def Addressed(questionid):
     conn.commit()
     conn.close()
 
-def Processed(questionid, adminid):
+def Processed(questionid, adminid, cost):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
     """
     UPDATE Questions
     SET Addressed = 'In Progress',
-    assigned_admin = ?
+    assigned_admin = ?,
+    Cost = ?
     WHERE question_id = ?
     AND Addressed = 'Pending'
     """,
-    (adminid,questionid)
+    (adminid,cost,questionid)
     )
     conn.commit()
     conn.close()
@@ -248,6 +285,35 @@ def CheckAssignment(admin_id, question_id):
     data = cursor.fetchone()
     conn.close()
     return data is not None
+
+def GetTopicId(paper, name):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+    """
+    SELECT * FROM Topic
+    WHERE paper = ?
+    AND name = ?
+    """,
+    (paper, name)
+    )
+    data = cursor.fetchone()
+    conn.close()
+    return data["topic_id"]
+
+def FetchFromTopicId(topicid):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+    """
+    SELECT * FROM Topic
+    WHERE topic_id = ?
+    """,
+    (topicid)
+    )
+    data = cursor.fetchone()
+    conn.close()
+    return data
 
 
 

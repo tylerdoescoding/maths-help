@@ -37,7 +37,7 @@ else:
                     reply = st.text_input("If you want to reply to this response, drop it here:")
                     if st.form_submit_button("Submit reply"):
                         Qs.ReplyMessage(details["user_id"], q_id, "Student", reply)
-                        question_text = f"New reply to '{title}' from user ID {details['user_id']}"
+                        question_text = f"New reply to '{title}' from {details['Username']}"
                         notifs.QuestionAdminNotif(question_text)
                         st.success("Successfully sent!")
                         time.sleep(2)
@@ -55,7 +55,7 @@ else:
                         if st.form_submit_button("Submit reply"):
                             if reply is not None:
                                 Qs.ReplyMessage(details["user_id"], q_id, "Student", reply)
-                                question_text = f"New reply to '{title}' from user ID {details['user_id']}"
+                                question_text = f"New reply to '{title}' from {details['Username']}"
                                 notifs.QuestionAdminNotif(question_text)
                                 st.success("Successfully sent!")
                                 time.sleep(2)

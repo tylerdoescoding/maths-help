@@ -1,5 +1,7 @@
 import streamlit as st
 from datetime import date
+
+st.set_page_config(page_title="Tyler's Tutoring Service", layout="wide")
 login = st.Page("login.py", title="Login Page")
 admin = st.Page("admin.py", title="Admin Dashboard")
 student = st.Page("student.py", title="Student Dashboard")

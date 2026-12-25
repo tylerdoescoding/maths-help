@@ -11,6 +11,7 @@ importlib.reload(notifs)
 style.CSS()
 
 st.title("SOLUTION ARCHIVE")
+st.dataframe(Qs.UpdateArchivedDataframe())
 target_id = st.number_input("Select a question ID to search for:", step=1)
 if Qs.FindQ(target_id) is None:
     st.info("This is not the ID of any question you've processed.")
