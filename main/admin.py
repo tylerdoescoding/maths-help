@@ -4,6 +4,7 @@ import importlib,time
 import database.questions as Qs
 import database.notif as notifs
 import main.inject_css as style
+from pathlib import Path
 
 importlib.reload(Qs)
 importlib.reload(style)
@@ -102,6 +103,26 @@ with col4:
     )
     if st.button("View Your Statistics!", key="AButton6",use_container_width=True):
         st.switch_page(st.session_state.pages['stats'])
+
+DBPath = Path("UsersDatabase.db")
+if DBPath.exists():
+    st.download_button(
+        label = "Export SQLite DB regularly in case of server restarts!",
+        data = DBPath.read_bytes(),
+        file_name = DBPath.name,
+        mime="application/x-sqlite3"
+    )
+else:
+    st.info("Nothing to import just yet...")
+
+uploaded_file = st.file_uploader("Restore your database snapshot:", type = ["db"])
+if uploaded_file is not None and st.button("Apply"):
+    data = uploaded_file.getvalue()
+    if not data.startswith(b"SQLite format 3\x00"):
+        st.error("Not a SQLite file.")
+    else:
+        DBPath.write_bytes(data)
+        st.success("Database restored. Click the Reboot button to see changes.")
 
 if st.sidebar.button("Log Out"):
     st.session_state.login_state = 'guest'

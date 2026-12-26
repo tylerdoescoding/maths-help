@@ -29,7 +29,7 @@ with left:
         """,
         unsafe_allow_html=True
     )
-    if st.button('Log in/Register first!',key="AButton1"):
+    if st.button('Log in/Register now!',key="AButton1"):
         st.switch_page(st.session_state.pages['login'])
 with right:
     st.markdown(
@@ -139,6 +139,9 @@ st.markdown(
         font-size:20px;
         <p style="color:black;"> 1. Because this website does not track cookies (for the time being), 
         you will need to sign back in if you refresh the page.</p>
+        <p> 2. During Alpha 1.0, if you are not able to access your account, it can be due to a server restart, 
+        as database files are ephemeral under Streamlit Community Cloud. Fear not, I will export a snapshot of the
+        database regularly and once the file is back, the latest backup will be restored, though the most recent changes may not be recovered.</p>
     </div>
     """,
     unsafe_allow_html=True

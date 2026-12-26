@@ -1,6 +1,10 @@
 import streamlit as st
-from datetime import date
+import importlib, sqlite3
+import database.initialise_db as Initialise
 
+importlib.reload(Initialise)
+Initialise.init_db()
+    
 st.set_page_config(page_title="Tyler's Tutoring Service", layout="wide")
 login = st.Page("login.py", title="Login Page")
 admin = st.Page("admin.py", title="Admin Dashboard")
