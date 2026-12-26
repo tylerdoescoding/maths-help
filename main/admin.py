@@ -15,12 +15,6 @@ style.CSS()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DBPath = REPO_ROOT / "UsersDatabase.db"
 
-with sqlite3.connect(DBPath) as conn:
-    tables = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")]
-    counts = {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables}
-
-st.write({"db_path": str(DBPath), "counts": counts})
-
 details = st.session_state.user_details
 st.title(f"Welcome, {details['Username']}!")
 if not notifs.FetchUnreadNotifs(details['user_id']):
