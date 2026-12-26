@@ -11,4 +11,4 @@ UsersDatabase.db-shm
 UsersDatabase.db-journal
 database/_init_.py
 main/test.py
-.streamlit/secrets.toml
+main/.streamlit/secrets.toml
