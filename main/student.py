@@ -131,7 +131,7 @@ with col4:
     st.link_button(label="Feedback form",
     url="https://docs.google.com/forms/d/e/1FAIpQLSdjQXbFm1p-xLCkj8BhYTB0w5bpI1ohCK7MwOghbpk9p1Jg2g/viewform?usp=header",
     use_container_width=True)
-    st.info("Fill the feedback form for 5 free credits! ALPHA 1.0 AND BETA 1.0 USERS ONLY!")
+    st.info("Fill the feedback form for 5 free credits! ALPHA 1.0 AND BETA 1.0 USERS ONLY! Email me the evidence: jordannio.tyler@gmail.com")
     st.markdown(
         f"""
         <div class="container">
