@@ -5,12 +5,21 @@ import database.questions as Qs
 import database.notif as notifs
 import main.inject_css as style
 from pathlib import Path
+import sqlite3
 
 importlib.reload(Qs)
 importlib.reload(style)
 importlib.reload(notifs)
 
 style.CSS()
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DBPath = REPO_ROOT / "UsersDatabase.db"
+
+with sqlite3.connect(DBPath) as conn:
+    tables = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    counts = {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables}
+
+st.write({"db_path": str(DBPath), "counts": counts})
 
 details = st.session_state.user_details
 st.title(f"Welcome, {details['Username']}!")
@@ -104,8 +113,6 @@ with col4:
     if st.button("View Your Statistics!", key="AButton6",use_container_width=True):
         st.switch_page(st.session_state.pages['stats'])
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DBPath = REPO_ROOT / "UsersDatabase.db"
 if DBPath.exists():
     st.download_button(
         label = "Export SQLite DB regularly in case of server restarts!",
