@@ -104,7 +104,8 @@ with col4:
     if st.button("View Your Statistics!", key="AButton6",use_container_width=True):
         st.switch_page(st.session_state.pages['stats'])
 
-DBPath = Path("UsersDatabase.db")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DBPath = REPO_ROOT / "UsersDatabase.db"
 if DBPath.exists():
     st.download_button(
         label = "Export SQLite DB regularly in case of server restarts!",
@@ -122,7 +123,7 @@ if uploaded_file is not None and st.button("Apply"):
         st.error("Not a SQLite file.")
     else:
         DBPath.write_bytes(data)
-        st.success("Database restored. Click the Reboot button to see changes.")
+        st.success("Database restored. Click the Rerun button to see changes.")
 
 if st.sidebar.button("Log Out"):
     st.session_state.login_state = 'guest'
