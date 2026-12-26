@@ -1,7 +1,6 @@
 [server]
 runOnSave = true
 fileWatcherType = "watchdog"
-folderWatchList = ["/Users/tylerjordannio/TUTORING_SERVICE/database","/Users/tylerjordannio/TUTORING_SERVICE/main"]
 
 [theme]
 backgroundColor = "#0A1429"
