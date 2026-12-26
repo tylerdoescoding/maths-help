@@ -2,7 +2,7 @@ import streamlit as st
 import importlib, sqlite3
 from pathlib import Path
 import sys
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 import database.initialise_db as Initialise
