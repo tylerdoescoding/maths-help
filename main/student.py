@@ -62,10 +62,10 @@ with col1:
 with col2:
     with st.container():
         if true_details['Credits'] != 0:
-            st.metric(label="Date of Subscription Expiration",
+            st.metric(label="Date of Subscription/Credits Expiration",
             value=subscription_expire)
         else:
-            st.metric(label="Date of Subscription Expiration",
+            st.metric(label="Date of Subscription/Credits Expiration",
             value="N/A")
 
 if true_details['Credits'] == 0:
