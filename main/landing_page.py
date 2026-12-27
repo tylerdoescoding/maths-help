@@ -33,7 +33,10 @@ with left:
         unsafe_allow_html=True
     )
     if st.button('Log in/Register now!',key="AButtonLogin"):
-        st.switch_page(st.session_state.pages['login'])
+        if st.session_state.login_state == 'guest':
+            st.switch_page(st.session_state.pages['login'])
+        else:
+            st.warning("you are already logged in.")
 with right:
     st.markdown(
         f"""

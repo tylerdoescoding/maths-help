@@ -70,9 +70,9 @@ if st.session_state.login_state == 'guest':
     n = st.navigation([landing_page, login, register])
 elif st.session_state.login_state == 'student':
     if not st.session_state.confirm_purchase:
-        n = st.navigation([student, submit, subscription, view, q_archive])
+        n = st.navigation([landing_page, student, submit, subscription, view, q_archive])
     else:
         n = st.navigation([payment])
 elif st.session_state.login_state == 'admin':
-    n = st.navigation([admin, response, topics, statistics, payment_approval, a_archive])
+    n = st.navigation([landing_page, admin, response, topics, statistics, payment_approval, a_archive])
 n.run()
