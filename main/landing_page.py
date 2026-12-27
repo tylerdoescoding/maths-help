@@ -82,7 +82,7 @@ if true_path.exists():
     st.download_button(
         label = "Open/download my detailed portfolio!",
         data = true_path.read_bytes(),
-        file_name = "Tyler's Portfolio",
+        file_name = "Tyler's Portfolio.pdf",
         mime = "application/pdf",
     )
 else:
