@@ -46,7 +46,7 @@ def CSS():
             border-radius: 3px;
             border: 4px solid black;
             transition: 0.5s;
-            padding: 15px 30px;
+            padding: 8px 15px;
         }
         .st-key-AButtonLogin p{
             font-size: 24px !important;
