@@ -349,7 +349,7 @@ def CSS():
             padding-top: 1.0 rem !important;
          }
          [data-testid="stHeader"] {
-            height: 2rem;
+            height: 1rem;
             background: transparent;
         }
          </style>
