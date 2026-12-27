@@ -346,7 +346,7 @@ def CSS():
         """
         <style>
         .block-container{
-            padding-top: 1.5rem !important;
+            padding-top: 5.5rem !important;
         }
         [data-testid="stHeader"]{
             height:2.5rem;
