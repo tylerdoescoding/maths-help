@@ -225,7 +225,7 @@ def CSS():
             border: 2px solid #0000CC !important;
             border-radius: 8px !important;
             margin-bottom: 10px !important;
-            padding: 4px !important;
+            padding: 8px !important;
             box-shadow: 4px 4px 4px rgba(75,0,0,0.5) !important;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                         border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -246,7 +246,7 @@ def CSS():
             border-radius: 8px !important;
             margin-top: 10px !important;
             margin-bottom: 15px !important;
-            padding: 4px !important;
+            padding: 8px !important;
             text-align: center !important;
             box-shadow: 4px 4px 4px rgba(0,0,75,0.5) !important;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -267,7 +267,7 @@ def CSS():
             border: 2px solid #0000CC !important;
             border-radius: 8px !important;
             margin-bottom: 10px !important;
-            padding: 4px !important;
+            padding: 8px !important;
             box-shadow: 4px 4px 4px rgba(0,75,0,0.5) !important;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                         border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -288,7 +288,7 @@ def CSS():
             border-radius: 8px !important;
             margin-top: 10px !important;
             margin-bottom: 15px !important;
-            padding: 4px !important;
+            padding: 8px !important;
             box-shadow: 4px 4px 4px rgba(0,0,75,0.5) !important;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                         border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -309,7 +309,7 @@ def CSS():
             border-radius: 8px !important;
             margin-top: 10px !important;
             margin-bottom: 15px !important;
-            padding: 4px !important;
+            padding: 8px !important;
             box-shadow: 4px 4px 4px rgba(0,0,75,0.5) !important;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                         border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -330,7 +330,7 @@ def CSS():
             border-radius: 8px !important;
             margin-top: 10px !important;
             margin-bottom: 15px !important;
-            padding: 4px !important;
+            padding: 8px !important;
             box-shadow: 4px 4px 4px rgba(0,0,75,0.5) !important;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                         border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
