@@ -342,12 +342,12 @@ def CSS():
         </style>
         """,
         unsafe_allow_html=True)
-    st.markdown(
-        """
-        <style>
-        [data-testid="stElementContainer"]{
-            height:1.5rem;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True)
+    # st.markdown(
+    #     """
+    #     <style>
+    #     [data-testid="stElementContainer"]{
+    #         height:1.5rem;
+    #     }
+    #     </style>
+    #     """,
+    #     unsafe_allow_html=True)
