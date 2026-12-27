@@ -32,7 +32,7 @@ else:
     if target_id is not None:
         if target_id in df["User ID"].values:
             months = df.loc[df["User ID"] == target_id, "Months"].iloc[0]
-            st.image(Subs.FetchEvidence(target_id),caption="Student's evidence")
+            st.image(Subs.FetchEvidence(target_id),caption="Student's evidence",width=300)
             left, right = st.columns(2)
             with left:
                 if st.button("APPROVE", key="AButton3"):
