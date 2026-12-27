@@ -25,7 +25,7 @@ step = 1
 if choice == "Yes":
     with st.form("If you're Malaysian:"):
         if true_path.exists():
-            st.image(str(true_path))
+            st.image(str(true_path), width=250)
         else:
             st.warning("Payment QR code not available.")
         st.write("Please pay to my TNG!")
