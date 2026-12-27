@@ -36,7 +36,7 @@ with left:
         if st.session_state.login_state == 'guest':
             st.switch_page(st.session_state.pages['login'])
         else:
-            st.warning("you are already logged in.")
+            st.warning("You are already logged in.")
 with right:
     st.markdown(
         f"""
