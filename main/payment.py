@@ -3,9 +3,13 @@ import time, importlib
 from datetime import date
 import database.sub as sub
 import database.notif as notifs
+from pathlib import Path
 
 importlib.reload(sub)
 importlib.reload(notifs)
+
+image_path = Path(__file__).resolve().parent.parent
+true_path = image_path / "assets" / "tng_payment.jpg"
 
 details = st.session_state.user_details
 st.header('Confirm your payment')
@@ -20,7 +24,10 @@ step = 1
 )
 if choice == "Yes":
     with st.form("If you're Malaysian:"):
-        st.write("<insert picture here>")
+        if true_path.exists():
+            st.image(str(true_path))
+        else:
+            st.warning("Payment QR code not available.")
         st.write("Please pay to my TNG!")
         question = st.file_uploader("Upload payment evidence here:", type = ["png","jpg"])
         submit = st.form_submit_button("Done Paying!")
@@ -38,7 +45,7 @@ if choice == "Yes":
 elif choice == "No":
     with st.form("Otherwise:"):
         st.write("<insert picture here>")
-        st.write("Please pay here")
+        st.write("Please pay to my TNG! For Indonesians, QRIS BCA is recommended.")
         question = st.file_uploader("Upload payment evidence here:", type = ["png","jpg"])
         submit = st.form_submit_button("Done Paying!")
         if submit:
