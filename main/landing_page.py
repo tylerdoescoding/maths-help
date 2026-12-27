@@ -1,9 +1,12 @@
 import streamlit as st
 import main.inject_css as style
 import importlib
+from pathlib import Path
 importlib.reload(style)
 
 style.CSS()
+path = Path(__file__).resolve().parent.parent
+true_path = path / "assets" / "Tyler Jordannio Krisanto (CV:Portfolio).pdf"
 
 st.markdown(
     f"""
@@ -36,6 +39,7 @@ with right:
         f"""
         <div class="container3">
             <h3>Real Human Support. Personalised Answers. <b>Only RM50/month.</b></h3>
+            <h3>(50% off (RM25/month) for Alpha 1.0 and Beta 1.0 users!)</h3>
             <h3><b>Your monthly purchase includes:</b></h3>
             <p style="font-size: 20px;">-20 credits. Help whenever you need.</p>
             <p style="font-size: 20px;">-Responses within 24 hours. No endless waiting or uncertainty.</p>
@@ -44,7 +48,6 @@ with right:
         """,
         unsafe_allow_html=True
     )
-    st.info("50% OFF FOR ALPHA 1.0 AND BETA 1.0 USERS")
 st.markdown(
     f"""
     <div class="container2">
@@ -74,6 +77,17 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+if true_path.exists():
+    st.download_button(
+        label = "Open/download my detailed portfolio!",
+        data = true_path.read_bytes(),
+        file_name = "Tyler's Portfolio",
+        mime = "application/pdf",
+    )
+else:
+    st.warning("Portfolio PDF not available for download yet.")
+
 st.markdown(
     f"""
     <div class="container2">

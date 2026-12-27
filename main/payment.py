@@ -9,7 +9,7 @@ importlib.reload(sub)
 importlib.reload(notifs)
 
 image_path = Path(__file__).resolve().parent.parent
-true_path = image_path / "assets" / "tng_payment.jpg"
+true_path = image_path / "assets" / "payment_qr.jpg"
 
 details = st.session_state.user_details
 st.header('Confirm your payment')
@@ -37,7 +37,7 @@ if choice == "Yes":
             else:
                 st.success("Successfully received!")
                 time.sleep(3) 
-                text = f"You received payment evidence from user ID {details['user_id']} ({details['Username']})."
+                text = f"You received payment evidence from user ID {details['user_id']} ({details['Username']}) for {months} months."
                 notifs.SubscriptionAdminNotif(text)
                 sub.SubscriptionData(details['user_id'], months, question)
                 st.session_state.confirm_purchase = False
