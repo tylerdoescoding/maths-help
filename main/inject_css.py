@@ -352,5 +352,5 @@ def CSS():
             height:2.5rem;
         }
         </style>
-        """
-    )
+        """,
+        unsafe_allow_html=True)
