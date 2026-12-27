@@ -27,7 +27,7 @@ if choice == "Yes":
         if true_path.exists():
             st.image(str(true_path), width=250)
         else:
-            st.warning("Payment QR code not available.")
+            st.warning("Payment QR code not available right now.")
         st.write("Please pay to my TNG!")
         question = st.file_uploader("Upload payment evidence here:", type = ["png","jpg"])
         submit = st.form_submit_button("Done Paying!")
@@ -44,7 +44,10 @@ if choice == "Yes":
                 st.switch_page(st.session_state.pages['student'])
 elif choice == "No":
     with st.form("Otherwise:"):
-        st.write("<insert picture here>")
+        if true_path.exists():
+            st.image(str(true_path), width=250)
+        else:
+            st.warning("Payment QR code not available right now.")
         st.write("Please pay to my TNG! For Indonesians, QRIS BCA is recommended.")
         question = st.file_uploader("Upload payment evidence here:", type = ["png","jpg"])
         submit = st.form_submit_button("Done Paying!")
