@@ -23,8 +23,8 @@ else:
     details = Qs.FindQ(target_id)
     question_bytes = BytesIO(details['Question_Photo'])
     attempt_bytes = BytesIO(details['Attempt_Photo'])
-    st.image(question_bytes, caption="Your Question")
-    st.image(attempt_bytes, caption="Your Attempts")
+    st.image(question_bytes, caption="Your Question", width = 400)
+    st.image(attempt_bytes, caption="Your Attempts", width = 400)
     status = details['Addressed']
     if status == "Denied":
         st.info("This question was denied.")
@@ -32,8 +32,8 @@ else:
         answer = Qs.FindAns(target_id)
         answer_bytes = BytesIO(answer['solution'])
         practice_bytes = BytesIO(answer['practice_question'])
-        st.image(answer_bytes, caption="Tutor's Solution")
-        st.image(practice_bytes, caption="Tutor's Practice Question")
+        st.image(answer_bytes, caption="Tutor's Solution", width = 400)
+        st.image(practice_bytes, caption="Tutor's Practice Question", width = 400)
         st.subheader("Reply History")
         reply_history = Qs.FindReplies(target_id)
         for msg in reply_history:
