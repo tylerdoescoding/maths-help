@@ -19,6 +19,6 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
+st.info("Building in the moment, coming soon...")
 if st.button("Back to Profile", key="AButton1"):
     st.switch_page(st.session_state.pages['admin'])

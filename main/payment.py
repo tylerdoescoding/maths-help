@@ -18,7 +18,7 @@ if st.button("Back To Profile",key="AButton1"):
     st.switch_page(st.session_state.pages['student'])
 choice = st.radio(label="Are you from Malaysia?", options=("Yes","No"), index = None)
 months = st.number_input(
-label= "How many months would you like your subscription for?",
+label= "How many months would you like your credits for?",
 min_value = 0,
 step = 1
 )

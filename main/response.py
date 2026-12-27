@@ -116,7 +116,7 @@ if target_id is not None:
                             st.rerun()
                         else:
                             st.success("Successfully sent!")
-                            question_text = f"Your question '{title}' has been accepted and is being processed. Be patient!"
+                            question_text = f"Your question '{title}' has been accepted and is being processed. This question cost {credits} credits. Be patient!"
                             notifs.QuestionUserNotif(student_id, question_text)
                             Qs.Processed(target_id, admin_id, credits)
                             time.sleep(2)

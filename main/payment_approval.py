@@ -16,19 +16,19 @@ style.CSS()
 
 st.session_state.reject_state = False
 
-st.title("New Subscriptions")
+st.title("New Purchases")
 if Subs.SubscriptionsDataframe().empty:
     st.markdown(
     f"""
     <div class="container">
-        <h3>No Pending Subscriptions!
+        <h3>No Pending Purchases!
     </div>
     """,
     unsafe_allow_html = True)
 else:
     df = Subs.SubscriptionsDataframe()
     st.dataframe(df)
-    target_id = int(st.number_input(label="Pick a User ID's subscription to respond to: ",min_value=0,step=1))
+    target_id = int(st.number_input(label="Pick a User ID's purchase to respond to: ",min_value=0,step=1))
     if target_id is not None:
         if target_id in df["User ID"].values:
             months = df.loc[df["User ID"] == target_id, "Months"].iloc[0]
@@ -36,7 +36,7 @@ else:
             left, right = st.columns(2)
             with left:
                 if st.button("APPROVE", key="AButton3"):
-                    text = "Your subscription was accepted. Enjoy your credits!"
+                    text = "Your purchase was accepted. Enjoy your credits!"
                     notifs.SubscriptionUserNotif(target_id, text)
                     Subs.AddSubscription(target_id,months)
                     st.success('Successfully approved!')
@@ -49,17 +49,17 @@ else:
                     reason = st.text_input('Why reject?')
                     if st.button('SUBMIT'):
                         if reason is not None:
-                            text = f"Your subscription was rejected. Reason: {reason}"
+                            text = f"Your purchase was rejected. Reason: {reason}"
                             notifs.SubscriptionUserNotif(target_id, text)
                             Subs.RejectSubscription(target_id)
                             st.session_state.reject_state = False
-                            st.error('Subscription rejected.')
+                            st.error('Purchase rejected.')
                             time.sleep(2)
                             st.switch_page(st.session_state.pages['admin'])
                         else:
                             st.error('Must state reason!')
         else:
-            st.error('This user ID does not have a pending subscription.')
+            st.error('This user ID does not have a pending purchase.')
 
 if st.button("Back to Profile", key="AButton1"):
     st.switch_page(st.session_state.pages['admin'])

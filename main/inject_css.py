@@ -36,6 +36,26 @@ def CSS():
         </style>
         """,
         unsafe_allow_html=True
+    )
+    st.markdown(
+        """
+        <style>
+        .st-key-AButtonLogin button{
+            background-color: #880000;
+            color: black;
+            border-radius: 3px;
+            border: 4px solid black;
+            transition: 0.5s;
+            font-size: 24px;
+            padding: 15px 30px;
+        }
+        .st-key-AButton1 button:hover{
+            background-color: #00FF99 !important;
+            transform: scale(1.05);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
     )   
     st.markdown(
         """

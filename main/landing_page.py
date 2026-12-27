@@ -29,17 +29,17 @@ with left:
         """,
         unsafe_allow_html=True
     )
-    if st.button('Log in/Register now!',key="AButton1"):
+    if st.button('Log in/Register now!',key="AButtonLogin"):
         st.switch_page(st.session_state.pages['login'])
 with right:
     st.markdown(
         f"""
         <div class="container3">
-            <h3>Don't waste time. Subscribe to my service for <b>only RM50/month!</b></h3>
-            <h3><b>You get:</b></h3>
-            <p style="font-size: 20px;">-20 credits</p>
-            <p style="font-size: 20px;">-Responses within 24 hours</p>
-            <p style="font-size: 20px;">-Real, authentic human help with contextual understanding</p>
+            <h3>Real Human Support. Personalised Answers. <b>Only RM50/month.</b></h3>
+            <h3><b>Your monthly purchase includes:</b></h3>
+            <p style="font-size: 20px;">-20 credits. Help whenever you need.</p>
+            <p style="font-size: 20px;">-Responses within 24 hours. No endless waiting or uncertainty.</p>
+            <p style="font-size: 20px;">-Real, authentic human help. Human support with contextual understanding tailored to your needs.</p>
         </div>
         """,
         unsafe_allow_html=True
