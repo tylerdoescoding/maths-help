@@ -345,12 +345,8 @@ def CSS():
     st.markdown(
          """
          <style>
-         .block-container .stElementContainer:first-child {
-            margin-top: 0 !important;
-        }
-         [data-testid="stHeader"] {
-            height: 1rem;
-            background: transparent;
+         .block-container [data-testid="stVerticalBlock"] {
+            gap: 0.5rem !important;
         }
          </style>
          """,
