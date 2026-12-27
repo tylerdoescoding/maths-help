@@ -9,7 +9,7 @@ importlib.reload(sub)
 importlib.reload(notifs)
 
 image_path = Path(__file__).resolve().parent.parent
-true_path = image_path / "assets" / "tng_payment.JPG"
+true_path = image_path / "assets" / "tng_payment.jpg"
 
 details = st.session_state.user_details
 st.header('Confirm your payment')
