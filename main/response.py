@@ -47,10 +47,10 @@ if target_id is not None:
                                 solution = BytesIO(row['solution'])
                                 practice = BytesIO(row['practice_question'])
                                 st.subheader(f'Your worked solution')
-                                st.image(solution, width=500)
+                                st.image(solution, width=250)
                         
                                 st.subheader('Practice Question')
-                                st.image(practice, width=500)
+                                st.image(practice, width=250)
                             for msg in reply_history:
                                 role = "student" if msg['role'] == "Student" else "tutor"
                                 with st.chat_message(role):
@@ -70,8 +70,8 @@ if target_id is not None:
                     student_id = question_info["user_id"]
                     question_bytes = BytesIO(question_info['Question_Photo'])
                     attempt_bytes = BytesIO(question_info['Attempt_Photo'])
-                    st.image(question_bytes, caption="Student's Question")
-                    st.image(attempt_bytes, caption="Student's Attempts")
+                    st.image(question_bytes, caption="Student's Question", width = 250)
+                    st.image(attempt_bytes, caption="Student's Attempts", width = 250)
                     solution = st.file_uploader("Put an image of your worked solution here:",type = ["png","jpg"])
                     feedback = st.text_area("Feedback on Attempts + Mistakes:")
                     question = st.file_uploader("Put a practice question here:",type = ["png","jpg"])
@@ -95,8 +95,8 @@ if target_id is not None:
             student_id = question_info["user_id"]
             question_bytes = BytesIO(question_info['Question_Photo'])
             attempt_bytes = BytesIO(question_info['Attempt_Photo'])
-            st.image(question_bytes, caption="Student's Question")
-            st.image(attempt_bytes, caption="Student's Attempts")
+            st.image(question_bytes, caption="Student's Question", width = 250)
+            st.image(attempt_bytes, caption="Student's Attempts", width = 250)
             col1, col2 = st.columns(2)
             with col1:
                 accept = st.button("Accept submission", key="AButton3")
