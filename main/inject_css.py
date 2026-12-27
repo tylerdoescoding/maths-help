@@ -346,7 +346,7 @@ def CSS():
         """
         <style>
         [data-testid="stElementContainer"]{
-            height:3.5rem;
+            height:1.5rem;
         }
         </style>
         """,
