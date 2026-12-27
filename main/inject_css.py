@@ -345,9 +345,9 @@ def CSS():
     st.markdown(
          """
          <style>
-         .block-container {
-            padding-top: 1.0 rem !important;
-         }
+         .block-container .stElementContainer:first-child {
+            margin-top: 0 !important;
+        }
          [data-testid="stHeader"] {
             height: 1rem;
             background: transparent;
