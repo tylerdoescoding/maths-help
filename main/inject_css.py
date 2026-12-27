@@ -342,12 +342,16 @@ def CSS():
         </style>
         """,
         unsafe_allow_html=True)
-    # st.markdown(
-    #     """
-    #     <style>
-    #     [data-testid="stElementContainer"]{
-    #         height:1.5rem;
-    #     }
-    #     </style>
-    #     """,
-    #     unsafe_allow_html=True)
+    st.markdown(
+         """
+         <style>
+         .block-container {
+            padding-top: 1.0 rem !important;
+         }
+         [data-testid="stHeader"] {
+            height: 2rem;
+            background: transparent;
+        }
+         </style>
+         """,
+         unsafe_allow_html=True)
