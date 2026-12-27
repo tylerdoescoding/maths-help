@@ -46,7 +46,7 @@ def CSS():
             border-radius: 3px;
             border: 4px solid black;
             transition: 0.5s;
-            font-size: 24px;
+            font-size: 24px !important;
             padding: 15px 30px;
         }
         .st-key-AButton1 button:hover{
