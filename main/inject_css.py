@@ -346,7 +346,7 @@ def CSS():
          """
          <style>
          .block-container [data-testid="stVerticalBlock"] {
-            gap: 0.5rem !important;
+            gap: 0.25rem !important;
         }
          </style>
          """,
