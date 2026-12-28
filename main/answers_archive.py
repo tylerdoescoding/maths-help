@@ -18,9 +18,12 @@ if Qs.FindQ(target_id) is None:
 else:
     details = Qs.FindQ(target_id)
     question_bytes = BytesIO(details['Question_Photo'])
-    attempt_bytes = BytesIO(details['Attempt_Photo'])
     st.image(question_bytes, caption="Student's Question", width = 400)
-    st.image(attempt_bytes, caption="Student's Attempts", width = 400)
+    if details['Attempt_Photo'] is not None:
+        attempt_bytes = BytesIO(details['Attempt_Photo'])
+        st.image(attempt_bytes, caption="Student's Attempts", width = 400)
+    else:
+        st.info("The student didn't upload any previous attempts.")
     status = details['Addressed']
     if status == "Denied":
         st.info("You denied this question.")

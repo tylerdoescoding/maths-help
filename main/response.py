@@ -69,9 +69,12 @@ if target_id is not None:
                 elif current_state == 'In Progress':
                     student_id = question_info["user_id"]
                     question_bytes = BytesIO(question_info['Question_Photo'])
-                    attempt_bytes = BytesIO(question_info['Attempt_Photo'])
                     st.image(question_bytes, caption="Student's Question", width = 400)
-                    st.image(attempt_bytes, caption="Student's Attempts", width = 400)
+                    if question_info['Attempt_Photo'] is not None:
+                        attempt_bytes = BytesIO(question_info['Attempt_Photo'])
+                        st.image(attempt_bytes, caption="Student's Attempts", width = 400)
+                    else:
+                        st.info("The student hasn't uploaded any previous attempts:(")
                     solution = st.file_uploader("Put an image of your worked solution here:",type = ["png","jpg"])
                     feedback = st.text_area("Feedback on Attempts + Mistakes:")
                     question = st.file_uploader("Put a practice question here:",type = ["png","jpg"])

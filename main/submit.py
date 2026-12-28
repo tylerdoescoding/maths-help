@@ -20,7 +20,7 @@ layer_2 = {"Y9 Mathematics": ["Number", "Algebra", "Geometry", "Probability and 
 st.header("Submission Form")
 deadline = st.date_input("Enter the deadline for submission:")
 question = st.file_uploader("Upload your question file:", type = ["png","jpg","pdf"])
-attempts = st.file_uploader("Upload your previous attempts:", type = ["png","jpg","pdf"])
+attempts = st.file_uploader("Upload your previous attempts: (optional)", type = ["png","jpg","pdf"])
 title = st.text_input("Give this question an informative title:")
 
 paper = st.selectbox("Paper/Grade", layer_1)
@@ -30,8 +30,8 @@ if topic == "Other":
     note = st.text_input("Add a topic note: (optional)")
 submit = st.button("Submit")
 if submit:
-    if question is None or attempts is None or topic is None:
-        st.error("Question file, attempts file, and topic are all compulsory.")
+    if question is None or topic is None:
+        st.error("Question file and topic are both compulsory.")
     elif title.strip() == "":
         st.error("Please give a title.")
     else:
