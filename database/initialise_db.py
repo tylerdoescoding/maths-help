@@ -31,7 +31,7 @@ def init_db():
         "topic_id"	INTEGER,
         "user_id"	INTEGER NOT NULL,
         "Question_Photo"	BLOB NOT NULL,
-        "Attempt_Photo"	BLOB NOT NULL,
+        "Attempt_Photo"	BLOB,
         "Addressed"	TEXT NOT NULL DEFAULT 'Pending',
         "Cost"	INTEGER,
         "Deadline"	DATE NOT NULL,
