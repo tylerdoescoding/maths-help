@@ -10,7 +10,10 @@ def InsertQuestion(topicid, userid, deadline, question, attempt, title, sidenote
     conn = get_connection()
     cursor = conn.cursor()
     question_bytes = question.read()
-    attempt_bytes = attempt.read()
+    if attempt is not None:
+        attempt_bytes = attempt.read()
+    else:
+        attempt_bytes = None
     cursor.execute(
     """
     INSERT INTO Questions('topic_id','user_id','Question_Photo','Attempt_Photo','Deadline','title', 'topic_note')
