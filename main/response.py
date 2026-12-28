@@ -70,12 +70,6 @@ if target_id is not None:
                     student_id = question_info["user_id"]
                     question_bytes = BytesIO(question_info['Question_Photo'])
                     st.image(question_bytes, caption="Student's Question", width = 400)
-                    st.write({
-                        "id": question_info.get("Id") if hasattr(question_info, "get") else question_info["Id"],
-                        "keys": list(question_info.keys()) if hasattr(question_info, "keys") else type(question_info).__name__,
-                        "attempt_is_none": question_info["Attempt_Photo"] is None,
-                        "attempt_type": type(question_info["Attempt_Photo"]).__name__,
-                    })
                     if question_info['Attempt_Photo'] is not None:
                         attempt_bytes = BytesIO(question_info['Attempt_Photo'])
                         st.image(attempt_bytes, caption="Student's Attempts", width = 400)
@@ -103,9 +97,12 @@ if target_id is not None:
         else:
             student_id = question_info["user_id"]
             question_bytes = BytesIO(question_info['Question_Photo'])
-            attempt_bytes = BytesIO(question_info['Attempt_Photo'])
             st.image(question_bytes, caption="Student's Question", width = 400)
-            st.image(attempt_bytes, caption="Student's Attempts", width = 400)
+            if question_info['Attempt_Photo'] is not None:
+                attempt_bytes = BytesIO(question_info['Attempt_Photo'])
+                st.image(attempt_bytes, caption="Student's Attempts", width = 400)
+            else:
+                st.info("The student hasn't uploaded any previous attempts:(")
             col1, col2 = st.columns(2)
             with col1:
                 accept = st.button("Accept submission", key="AButton3")
