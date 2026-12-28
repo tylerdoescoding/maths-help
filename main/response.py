@@ -70,8 +70,7 @@ if target_id is not None:
                     student_id = question_info["user_id"]
                     question_bytes = BytesIO(question_info['Question_Photo'])
                     st.image(question_bytes, caption="Student's Question", width = 400)
-                    if question_info['Attempt_Photo'] is not None:
-                        st.write(question_info['Attempt_Photo'])
+                    if question_info['Attempt_Photo'] != b"":
                         attempt_bytes = BytesIO(question_info['Attempt_Photo'])
                         st.image(attempt_bytes, caption="Student's Attempts", width = 400)
                     else:
